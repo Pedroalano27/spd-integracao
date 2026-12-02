@@ -1,0 +1,31 @@
+[main] INFO com.j256.ormlite.table.TableUtils - creating table 'estudante_canonico'
+[main] INFO com.j256.ormlite.table.TableUtils - executed create table statement changed 0 rows: CREATE TABLE IF NOT EXISTS `estudante_canonico` (`idCanonico` VARCHAR , `prenome` VARCHAR , `sobrenome` VARCHAR , `nomeCompleto` VARCHAR , `dataDeNascimento` VARCHAR , `matricula` VARCHAR , `statusAcademico` VARCHAR , `statusBiblioteca` VARCHAR , PRIMARY KEY (`idCanonico`) ) 
+[main] INFO com.j256.ormlite.table.TableUtils - creating table 'mapeamento_id'
+[main] INFO com.j256.ormlite.table.TableUtils - creating index 'mapeamento_id_idSB_idx' for table 'mapeamento_id
+[main] INFO com.j256.ormlite.table.TableUtils - creating index 'mapeamento_id_idSGA_idx' for table 'mapeamento_id
+[main] INFO com.j256.ormlite.table.TableUtils - executed create table statement changed 0 rows: CREATE TABLE IF NOT EXISTS `mapeamento_id` (`idCanonico` VARCHAR , `idSGA` VARCHAR , `idSB` VARCHAR , `ultimaAtualizacao` VARCHAR , PRIMARY KEY (`idCanonico`) ) 
+[main] INFO com.j256.ormlite.table.TableUtils - executed create table statement changed 0 rows: CREATE INDEX IF NOT EXISTS `mapeamento_id_idSB_idx` ON `mapeamento_id` ( `idSB` )
+[main] INFO com.j256.ormlite.table.TableUtils - executed create table statement changed 0 rows: CREATE INDEX IF NOT EXISTS `mapeamento_id_idSGA_idx` ON `mapeamento_id` ( `idSGA` )
+[main] INFO org.apache.camel.impl.engine.AbstractCamelContext - Apache Camel 4.8.0 (camel-1) is starting
+[main] INFO org.apache.camel.impl.engine.AbstractCamelContext - Routes startup (total:1)
+[main] INFO org.apache.camel.impl.engine.AbstractCamelContext -     Started crud-transformer (direct://crud)
+[main] INFO org.apache.camel.impl.engine.AbstractCamelContext - Apache Camel 4.8.0 (camel-1) started in 53ms (build:0ms init:0ms start:53ms)
+[lettuce-nioEventLoop-4-1] INFO crud-transformer - 📥 Evento recebido: {"entity":"Estudante","operation":"CREATE","source":"ORM","data":"{\"id\":1,\"nomeCompleto\":\"João da Silva\",\"dataDeNascimento\":\"01/01/2000\",\"matricula\":123456,\"statusEmprestimoLivros\":\"QUITADO\"}","timestamp":"2026-12-01T21:43:23.0008997"}
+[lettuce-nioEventLoop-4-1] INFO crud-transformer - 📤 SB respondeu HTTP 201: {"id":"6b0f69ae8aefb0449e9123d0","prenome":"João","sobrenome":"da Silva","situacaoMatricula":"ATIVO"}
+[lettuce-nioEventLoop-4-1] INFO crud-transformer - 📥 Evento recebido: {"entity":"Estudante","operation":"UPDATE","source":"ORM","data":"{\"id\":1,\"nomeCompleto\":\"João Pedro da Silva\",\"dataDeNascimento\":\"01/01/2000\",\"matricula\":123456,\"statusEmprestimoLivros\":\"QUITADO\"}","timestamp":"2026-12-01T21:43:29.6191889"}
+[lettuce-nioEventLoop-4-1] INFO crud-transformer - 📤 SB respondeu HTTP 200: {"id":"6b0f69ae8aefb0449e9123d0","prenome":"João","sobrenome":"Pedro da Silva","situacaoMatricula":"ATIVO"}
+[lettuce-nioEventLoop-4-1] INFO crud-transformer - 📥 Evento recebido: {"entity":"Estudante","operation":"DELETE","source":"ORM","data":"{\"id\":1,\"nomeCompleto\":\"João Pedro da Silva\",\"dataDeNascimento\":\"01/01/2000\",\"matricula\":123456,\"statusEmprestimoLivros\":\"QUITADO\"}","timestamp":"2026-12-01T21:43:32.6627383"}
+[lettuce-nioEventLoop-4-1] INFO crud-transformer - 📤 SB respondeu HTTP 204: 
+[lettuce-nioEventLoop-4-1] INFO crud-transformer - 📥 Evento recebido: ﻿{"entity":"Estudante","operation":"CREATE","source":"ORM","data":"{\"id\":50,\"nomeCompleto\":\"Ana Souza\",\"dataDeNascimento\":\"10/05/2000\",\"matricula\":777,\"statusEmprestimoLivros\":\"QUITADO\"}","timestamp":"2026-12-01T22:00:00"}
+
+[lettuce-nioEventLoop-4-1] INFO crud-transformer - 📤 SB respondeu HTTP 201: {"id":"6b0f69ca8aefb0449e9123d1","prenome":"Ana","sobrenome":"Souza","situacaoMatricula":"ATIVO"}
+[lettuce-nioEventLoop-4-1] INFO crud-transformer - 📥 Evento recebido: ﻿{"entity":"Estudante","operation":"CREATE","source":"ORM","data":"{\"id\":50,\"nomeCompleto\":\"Ana Souza\",\"dataDeNascimento\":\"10/05/2000\",\"matricula\":777,\"statusEmprestimoLivros\":\"QUITADO\"}","timestamp":"2026-12-01T22:00:00"}
+
+[lettuce-nioEventLoop-4-1] INFO crud-transformer - 📥 Evento recebido: ﻿{"entity":"Disciplina","operation":"CREATE","source":"ORM","data":"{\"id\":1,\"nome\":\"SPD\"}","timestamp":"2026-12-01T22:00:01"}
+
+[lettuce-nioEventLoop-4-1] INFO crud-transformer - ⏭️  Evento fora do escopo do integrador: ignorado
+[lettuce-nioEventLoop-4-1] INFO crud-transformer - 📥 Evento recebido: ﻿{"entity":"Estudante","operation":"UPDATE","source":"ORM","data":"{\"id\":999,\"nomeCompleto\":\"Fantasma Teste\"}","timestamp":"2026-12-01T22:00:02"}
+
+[lettuce-nioEventLoop-4-1] INFO crud-transformer - 📥 Evento recebido: ﻿{"entity":"Estudante","operation":"DELETE","source":"ORM","data":"{\"id\":50}","timestamp":"2026-12-01T22:00:10"}
+
+[lettuce-nioEventLoop-4-1] INFO crud-transformer - 📤 SB respondeu HTTP 204: 

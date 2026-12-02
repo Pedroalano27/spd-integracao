@@ -1,0 +1,21 @@
+﻿Reactor Build Order:
+Building SPD - Integracao de Sistemas de Persistencia (ORM + ODM) 1.0-SNAPSHOT [1/5]
+Building publicador (canal Pub/Sub no Redis) 1.0-SNAPSHOT          [2/5]
+Building jar: C:\Users\pedro\OneDrive\Documentos\pedalanocoding\SPD\spd-integracao\publicador\target\publicador-1.0-SNAPSHOT.jar
+Building sga (Sistema de Gestao Academica - ORM/SQLite) 1.0-SNAPSHOT [3/5]
+Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.418 s -- in br.ufg.inf.sga.RepositorioTest
+Building jar: C:\Users\pedro\OneDrive\Documentos\pedalanocoding\SPD\spd-integracao\sga\target\sga-1.0-SNAPSHOT.jar
+Building sb (Sistema de Biblioteca - ODM/MongoDB) 1.0-SNAPSHOT     [4/5]
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 7.885 s -- in br.ufg.inf.sb.UsuarioRepositoryTest
+Building jar: C:\Users\pedro\OneDrive\Documentos\pedalanocoding\SPD\spd-integracao\sb\target\sb-1.0-SNAPSHOT.jar
+Building integrador (Apache Camel: rotas, tradutores e modelo canonico) 1.0-SNAPSHOT [5/5]
+Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.486 s -- in br.ufg.inf.integrador.CanonicoStoreTest
+Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.063 s -- in br.ufg.inf.integrador.EstudanteTranslatorTest
+Building jar: C:\Users\pedro\OneDrive\Documentos\pedalanocoding\SPD\spd-integracao\integrador\target\integrador-1.0-SNAPSHOT.jar
+Reactor Summary for SPD - Integracao de Sistemas de Persistencia (ORM + ODM) 1.0-SNAPSHOT:
+SPD - Integracao de Sistemas de Persistencia (ORM + ODM) SUCCESS [  0.706 s]
+publicador (canal Pub/Sub no Redis) ................ SUCCESS [  7.866 s]
+sga (Sistema de Gestao Academica - ORM/SQLite) ..... SUCCESS [  6.006 s]
+sb (Sistema de Biblioteca - ODM/MongoDB) ........... SUCCESS [ 15.202 s]
+integrador (Apache Camel: rotas, tradutores e modelo canonico) SUCCESS [  8.114 s]
+BUILD SUCCESS

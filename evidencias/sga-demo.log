@@ -1,0 +1,22 @@
+﻿java.exe : [main] INFO com.j256.ormlite.table.TableUtils - creating table 'estudante'
+No linha:17 caractere:1
++ & "$env:JAVA_HOME\bin\java.exe" "-Dfile.encoding=UTF-8" "-Dsun.stdout ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([main] INFO com...ble 'estudante':String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[main] INFO com.j256.ormlite.table.TableUtils - executed create table statement changed 0 rows: CREATE TABLE IF NOT 
+EXISTS `estudante` (`id` INTEGER PRIMARY KEY AUTOINCREMENT , `nomeCompleto` VARCHAR , `dataDeNascimento` VARCHAR , 
+`matricula` INTEGER , `statusEmprestimoLivros` VARCHAR ) 
+=== 1) CREATE no SGA ===
+📢 Evento publicado: CREATE Estudante
+SGA gravou: Estudante{id=1, nomeCompleto='João da Silva', matricula=123456, statusEmprestimoLivros=QUITADO}
+   [SB após CREATE] GET /usuarios -> 200 [{"id":"6b0f69ae8aefb0449e9123d0","prenome":"João","sobrenome":"da Silva","situacaoMatricula":"ATIVO"}]
+=== 2) UPDATE no SGA ===
+📢 Evento publicado: UPDATE Estudante
+SGA atualizou: Estudante{id=1, nomeCompleto='João Pedro da Silva', matricula=123456, statusEmprestimoLivros=QUITADO}
+   [SB após UPDATE] GET /usuarios -> 200 [{"id":"6b0f69ae8aefb0449e9123d0","prenome":"João","sobrenome":"Pedro da Silva","situacaoMatricula":"ATIVO"}]
+=== 3) DELETE no SGA ===
+📢 Evento publicado: DELETE Estudante
+SGA removeu o estudante id=1
+   [SB após DELETE] GET /usuarios -> 200 []

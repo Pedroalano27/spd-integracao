@@ -1,0 +1,21 @@
+🟢 Escutando canal Redis: crud-channel
+🔔 [crud-channel] {"entity":"Estudante","operation":"CREATE","source":"ORM","data":"{\"id\":1,\"nomeCompleto\":\"João da Silva\",\"dataDeNascimento\":\"01/01/2000\",\"matricula\":123456,\"statusEmprestimoLivros\":\"QUITADO\"}","timestamp":"2026-12-01T21:43:23.0008997"}
+✅ Integrado: idSGA=1 -> idSB=6b0f69ae8aefb0449e9123d0 (idCanonico=19e41d49-d906-4307-abe0-61af882ab2d9)
+🔔 [crud-channel] {"entity":"Estudante","operation":"UPDATE","source":"ORM","data":"{\"id\":1,\"nomeCompleto\":\"João Pedro da Silva\",\"dataDeNascimento\":\"01/01/2000\",\"matricula\":123456,\"statusEmprestimoLivros\":\"QUITADO\"}","timestamp":"2026-12-01T21:43:29.6191889"}
+✅ Atualizado: idSGA=1 -> idSB=6b0f69ae8aefb0449e9123d0
+🔔 [crud-channel] {"entity":"Estudante","operation":"DELETE","source":"ORM","data":"{\"id\":1,\"nomeCompleto\":\"João Pedro da Silva\",\"dataDeNascimento\":\"01/01/2000\",\"matricula\":123456,\"statusEmprestimoLivros\":\"QUITADO\"}","timestamp":"2026-12-01T21:43:32.6627383"}
+✅ Removido: idSGA=1 (canônico e mapeamento apagados)
+🔔 [crud-channel] ﻿{"entity":"Estudante","operation":"CREATE","source":"ORM","data":"{\"id\":50,\"nomeCompleto\":\"Ana Souza\",\"dataDeNascimento\":\"10/05/2000\",\"matricula\":777,\"statusEmprestimoLivros\":\"QUITADO\"}","timestamp":"2026-12-01T22:00:00"}
+
+✅ Integrado: idSGA=50 -> idSB=6b0f69ca8aefb0449e9123d1 (idCanonico=f16995bf-bc2e-4632-8cd3-4face668d84d)
+🔔 [crud-channel] ﻿{"entity":"Estudante","operation":"CREATE","source":"ORM","data":"{\"id\":50,\"nomeCompleto\":\"Ana Souza\",\"dataDeNascimento\":\"10/05/2000\",\"matricula\":777,\"statusEmprestimoLivros\":\"QUITADO\"}","timestamp":"2026-12-01T22:00:00"}
+
+⏭️  CREATE repetido para idSGA=50 (já integrado): ignorado
+🔔 [crud-channel] ﻿{"entity":"Disciplina","operation":"CREATE","source":"ORM","data":"{\"id\":1,\"nome\":\"SPD\"}","timestamp":"2026-12-01T22:00:01"}
+
+🔔 [crud-channel] ﻿{"entity":"Estudante","operation":"UPDATE","source":"ORM","data":"{\"id\":999,\"nomeCompleto\":\"Fantasma Teste\"}","timestamp":"2026-12-01T22:00:02"}
+
+⏭️  UPDATE de idSGA=999 sem mapeamento (nunca integrado): ignorado
+🔔 [crud-channel] ﻿{"entity":"Estudante","operation":"DELETE","source":"ORM","data":"{\"id\":50}","timestamp":"2026-12-01T22:00:10"}
+
+✅ Removido: idSGA=50 (canônico e mapeamento apagados)
